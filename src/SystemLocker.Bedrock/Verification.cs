@@ -128,7 +128,11 @@ public static class Verification
         JsonElement json;
         try
         {
-            json = JsonSerializer.Deserialize<JsonElement>(jsonText);
+            using var document = JsonDocument.Parse(jsonText);
+            // Clone before disposing the document so the existing local helper
+            // functions can safely inspect the DOM without reflection-backed
+            // serialization. JsonDocument is also compatible with NativeAOT.
+            json = document.RootElement.Clone();
         }
         catch (JsonException)
         {

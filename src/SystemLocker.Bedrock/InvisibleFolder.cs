@@ -183,7 +183,10 @@ public sealed class InvisibleFolder
     {
         try
         {
-            var json = JsonSerializer.Deserialize<JsonElement>(response.Body);
+            // JsonDocument avoids reflection-backed serialization so callers can
+            // publish with NativeAOT without custom JSON metadata.
+            using var document = JsonDocument.Parse(response.Body);
+            var json = document.RootElement;
             if (json.ValueKind == JsonValueKind.Object)
             {
                 if (json.TryGetProperty("message", out var message) && message.ValueKind == JsonValueKind.String)
@@ -212,7 +215,10 @@ public sealed class InvisibleFolder
         JsonElement json;
         try
         {
-            json = JsonSerializer.Deserialize<JsonElement>(body);
+            using var document = JsonDocument.Parse(body);
+            // Clone before disposing so local helpers can inspect the DOM without
+            // relying on reflection-backed JsonSerializer.
+            json = document.RootElement.Clone();
         }
         catch (JsonException)
         {
