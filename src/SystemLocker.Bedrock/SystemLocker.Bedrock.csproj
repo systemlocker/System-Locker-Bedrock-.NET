@@ -9,8 +9,10 @@
     <Version>2.1.0</Version>
     <Authors>System Locker</Authors>
     <Description>Official System Locker Bedrock client for .NET — Ed25519-signed responses, rotating session tokens, and per-request challenges for software on untrusted machines.</Description>
-    <PackageProjectUrl>https://github.com/systemlocker/System-Locker-Bedrock-NET</PackageProjectUrl>
+    <PackageProjectUrl>https://systemlocker.net/solutions/csharp-dotnet-licensing</PackageProjectUrl>
     <RepositoryUrl>https://github.com/systemlocker/System-Locker-Bedrock-NET</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageTags>licensing;software-licensing;authentication;ed25519;hwid;systemlocker</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

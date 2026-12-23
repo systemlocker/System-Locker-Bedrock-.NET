@@ -1,6 +1,6 @@
 # System Locker Bedrock — .NET
 
-Official C#/.NET 8+ client for **System Locker Bedrock**, the
+Official C#/.NET 8+ client for **[System Locker Bedrock](https://systemlocker.net/documentation/bedrock)**, the
 license-verification protocol for software distributed to **untrusted
 machines**. Every server response is Ed25519-signed and verified against a
 pinned public key before parsing, sessions rotate tokens on every heartbeat,
@@ -8,8 +8,9 @@ and each request carries a fresh cryptographic challenge — replay attacks
 and forged responses are infeasible even for an attacker who fully controls
 the network.
 
-If your code runs on a machine you control, look at the System Locker Simple
-clients instead.
+If your code runs on a machine you control, look at the [System Locker Simple](https://systemlocker.net/documentation/simple-auth)
+clients instead. For an overview of .NET packaging, device binding, and
+payload delivery, see the [C# and .NET Software Licensing guide](https://systemlocker.net/solutions/csharp-dotnet-licensing).
 
 ## Install
 
@@ -82,7 +83,9 @@ if (result.Downloaded) lastRevision = result.Revision; // persist this
 
 `DownloadAsync` (bytes), `DownloadToFileAsync` (disk, unencrypted),
 `GetMetadataAsync`, and `DownloadIfNewAsync` (revision-checked) are
-available. Tokens live in memory only and clear on `ShutdownAsync`.
+available. Tokens live in memory only and clear on `ShutdownAsync`. See
+[Distribute Software and Updates](https://systemlocker.net/solutions/software-distribution-and-updates)
+for how Invisible Folder integrates with licensed sessions.
 
 ## Google SSO (account authentication)
 
@@ -154,7 +157,17 @@ match runs of the same application, and, in most cases, across any
 application run on the same device and operating system.
 
 A hard lock chosen when the shared device state is enrolled cannot be
-weakened by another application.
+weakened by another application. See the [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid)
+for details on factor recovery and storage layout.
+
+## Documentation
+
+- [Bedrock API Reference](https://systemlocker.net/documentation/bedrock): protocol flow, signing-key verification, and response codes
+- [C# and .NET Software Licensing](https://systemlocker.net/solutions/csharp-dotnet-licensing): integrating Bedrock, Nightflyer, and SL-HWID in .NET 8+ apps
+- [Protect Against Key Sharing](https://systemlocker.net/solutions/protect-against-key-sharing): combining SL-HWID, verified sessions, and payload gating
+- [SL-HWID Integration Guide](https://systemlocker.net/documentation/sl-hwid): fault-tolerant hardware binding across Windows, macOS, and Linux
+- [Distribute Software and Updates](https://systemlocker.net/solutions/software-distribution-and-updates): gated downloads and updates via Invisible Folder
+- [Server-side Variables Reference](https://systemlocker.net/documentation/variables): retrieving protected configuration values during initialization
 
 ## Security
 
